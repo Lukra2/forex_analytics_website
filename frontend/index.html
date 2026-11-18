@@ -41,8 +41,16 @@
   </section>
 
   <section id="calendario" class="calendar-card">
-    <div class="card-heading"><div><div class="eyebrow">03 / ACOMPANHE DE PERTO</div><h2>Calendário econômico</h2><p>Eventos USD no seu horário local. Abra cada evento para explorar os cenários.</p></div><span class="card-icon">◷</span></div>
+    <div class="card-heading"><div><div class="eyebrow">03 / ACOMPANHE DE PERTO</div><h2>Calendário econômico</h2><p>Eventos USD no seu horário local. Os resultados disponíveis têm atraso mínimo de 15 minutos; abra cada evento para explorar os cenários.</p></div><span class="card-icon">◷</span></div>
     <div id="events" class="event-list"></div>
+  </section>
+
+  <section class="movement-card" aria-labelledby="movement-title">
+    <div class="movement-heading"><h2 id="movement-title">Análise de movimento em pontos (para TP/SL)</h2><span>ATR 14</span></div>
+    <p class="mut movement-intro">Análise recente por período para cenários de compra e venda.</p>
+    <div id="movement-table" class="mut">Aguardando dados do MetaTrader.</div>
+    <p class="mut footnote">Referência: 1 × ATR de 14 candles do período, convertida pelo tamanho do ponto da corretora. O ATR mede amplitude, não direção: compra e venda usam a mesma distância. Não é previsão ou garantia de alcance; spread, custos e notícias podem alterar o resultado.</p>
+    <p id="movement-status" class="mut footnote"></p>
   </section>
 
   <section class="news" id="noticias">

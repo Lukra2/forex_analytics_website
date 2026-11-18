@@ -26,8 +26,10 @@ Notas:
 Eventos USD e cenários:
 - O painel mostra até 8 eventos recentes (últimas 48 horas) e 8 próximos (até 72 horas) disponíveis no calendário semanal.
 - Com OPENAI_API_KEY, a IA considera esses eventos e cria cenários condicionais para o XAUUSD. A análise é atualizada a cada consulta de notícias quando os dados mudam.
-- O resultado divulgado só aparece se estiver disponível no feed; dados ausentes não são estimados. Em caso de falha, o último calendário disponível pode permanecer na tela.
+- O resultado divulgado só aparece se estiver disponível na fonte; dados ausentes não são estimados. Em caso de falha, o último calendário disponível pode permanecer na tela.
+- Resultados numéricos de indicadores mapeados são obtidos da FXMacroData e associados pela série, unidade e horário de divulgação. O acesso gratuito tem atraso de pelo menos 15 minutos; a consulta é feita a cada 15 minutos, portanto a exibição pode demorar mais. Discursos e eventos sem série correspondente não recebem valores inventados. A leitura de compra/venda é uma hipótese de impacto no ouro, não uma ordem.
 - O calendário é consultado a cada 5 minutos. A IA é atualizada quando os dados mudam e, mesmo sem mudanças, aproximadamente a cada 15 minutos; essas consultas usam a API da OpenAI.
+- A IA fica pausada de sexta-feira às 19h até domingo às 19h, no horário de Brasília (America/Sao_Paulo). Ela volta a atualizar automaticamente na reabertura.
 
 Estrutura do projeto:
 - server.py: inicializa a API e coordena as atualizações em segundo plano.

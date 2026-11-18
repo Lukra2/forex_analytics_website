@@ -39,6 +39,7 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--gold);font-size:13px}s
 .news li{padding:7px 0;border-bottom:1px solid var(--line);list-style:none}
 ul{margin:0;padding:0}
 .ai{grid-column:1/-1}
+.movement-card{grid-column:1/-1;padding:16px 20px;background:#211b30;border:1px solid var(--line);border-radius:8px}.movement-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}.movement-heading h2{margin:0;color:var(--tx);font-size:15px}.movement-heading span{color:var(--gold);font-size:10px;font-weight:700}.movement-intro{margin:3px 0 4px}.movement-scroll{overflow-x:auto}.movement-table{min-width:400px}.movement-table th{text-align:right;color:var(--mut);font-size:11px;padding:4px 0;border-bottom:1px solid var(--line)}.movement-table th:first-child,.movement-table td:first-child{text-align:left}.movement-table td:not(:first-child){text-align:right;padding:4px 0}.movement-table td:first-child{padding:4px 0}.movement-table td:last-child{width:auto}.movement-card .footnote{line-height:1.4;margin-top:6px}
 
 /* Autolytic dashboard */
 :root{--bg:#100d1a;--panel:#1b1729;--line:#342d46;--tx:#f4f0fa;--mut:#aaa1b9;--gold:#e8c978;--buy:#78d9b2;--sell:#f38e9a}

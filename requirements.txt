@@ -6,3 +6,4 @@ requests
 feedparser
 openai
 python-dotenv
+tzdata

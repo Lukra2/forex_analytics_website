@@ -1,4 +1,5 @@
 """Technical indicators and candle patterns."""
+import math
 import pandas as pd
 
 
@@ -6,6 +7,16 @@ def exponential_moving_average(series, period): return series.ewm(span=period, a
 def wilder_average(series, period): return series.ewm(alpha=1 / period, adjust=False).mean()
 
 def signal_from_vote(value): return "Compra" if value > 0 else "Venda" if value < 0 else "Neutro"
+
+
+def volatility_reference(atr_value, point_size):
+    """Convert one ATR into broker points; this is not a directional forecast."""
+    if not math.isfinite(atr_value) or atr_value <= 0:
+        return None
+    if point_size is None or not math.isfinite(point_size) or point_size <= 0:
+        return {"atr": float(atr_value), "points": None, "point_size": None}
+    return {"atr": float(atr_value), "points": round(atr_value / point_size, 1),
+            "point_size": float(point_size)}
 
 def find_price_action_patterns(price_data):
     """Identify recent reversal candles; prices are candle extremes, not forecasts."""
@@ -34,7 +45,7 @@ def find_price_action_patterns(price_data):
                             "pattern": "Engolfo de baixa" if bearish_engulf else "Rejeição de alta (pavio superior)"})
     return list(reversed(signals))[:3]
 
-def analyze_indicators(price_data):
+def analyze_indicators(price_data, point_size=None):
     close_prices, high_prices, low_prices = price_data["close"], price_data["high"], price_data["low"]
     last_close, indicator_results = close_prices.iloc[-1], []
     for period in (10, 20, 50, 100, 200):
@@ -62,5 +73,6 @@ def analyze_indicators(price_data):
              "Venda forte" if score <= -0.5 else "Venda" if score < -0.15 else "Neutro")
     return {"label": label, "score": round(score, 2),
             "indicators": [{"name": name, "value": value, "signal": signal} for name, value, signal in indicator_results],
+            "movement_reference": volatility_reference(float(atr.iloc[-1]), point_size),
             "price_action": find_price_action_patterns(price_data)}
 

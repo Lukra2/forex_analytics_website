@@ -23,6 +23,7 @@ class EventScenario(BaseModel):
 class EventAnalysis(BaseModel):
     id: int
     leitura: str
+    impacto_resultado: Literal["Altista", "Baixista", "Neutro", "Indefinido"]
     cenarios: list[EventScenario]
 
 
@@ -55,12 +56,15 @@ def analyze_news_and_events(items, events):
         '"motivo":"cadeia causal curta incluindo eventos USD",'
         '"itens":[{"n":1,"impacto":"Altista|Baixista|Neutro","nota":"1 linha"}],'
         '"eventos":[{"id":1,"leitura":"interpretação breve dos dados disponíveis",'
+        '"impacto_resultado":"Altista|Baixista|Neutro|Indefinido",'
         '"cenarios":[{"resultado":"resultado possível", "impacto":"Altista|Baixista|Neutro|Indefinido",'
         '"explicacao":"efeito provável no XAUUSD e motivo"}]}]}\n'
         "Inclua um objeto eventos para cada evento fornecido, usando o id exato. Para indicadores numéricos, "
         "cubra acima, em linha e abaixo da previsão; para decisões, discursos e eventos sem previsão numérica, "
         "use desfechos apropriados ao evento, sem inventar valores. Compare actual com forecast somente quando ambos "
-        "estiverem disponíveis. Se actual estiver ausente, diga que o resultado não está disponível, mesmo para "
+        "estiverem disponíveis. Se actual e forecast estiverem disponíveis, interprete a surpresa e indique em "
+        "impacto_resultado a possível direção do ouro, não do dólar; considere a natureza do indicador. "
+        "Sem dados suficientes ou para discursos, use Indefinido. Se actual estiver ausente, diga que o resultado não está disponível, mesmo para "
         "eventos passados; nunca o invente. Trate movimentos como hipóteses condicionais, sem metas de preço ou "
         "certeza, considerando possíveis reações já precificadas. Responda em português. "
         "Considere dólar, juros, Fed, inflação e geopolítica.\nManchetes:\n" + heads +
